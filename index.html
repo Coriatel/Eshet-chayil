@@ -172,6 +172,28 @@
             color: var(--white);
         }
 
+        /* Secondary button inside hero — glassmorphism for visibility on dark bg */
+        .hero .btn-secondary {
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--brand-blue-800);
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: filter 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .hero .btn-secondary:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
+        }
+
+        .hero .btn-secondary:focus-visible {
+            outline: 3px solid rgba(255, 255, 255, 0.9);
+            outline-offset: 3px;
+        }
+
         /* ============================================
            HERO SECTION
         ============================================ */
@@ -180,30 +202,30 @@
             min-height: 100vh;
             display: flex;
             align-items: center;
-            background: linear-gradient(170deg, var(--brand-blue-900) 0%, var(--brand-blue-800) 100%);
+            background: url('images/women-temple.webp') center/cover no-repeat,
+                        url('images/women-temple.png') center/cover no-repeat,
+                        linear-gradient(170deg, var(--brand-blue-900) 0%, var(--brand-blue-800) 100%);
             overflow: hidden;
         }
 
-        /* Texture overlay — very low opacity for depth */
+        /* Dark overlay — keeps hero text readable over background image */
         .hero::before {
             content: '';
             position: absolute;
             inset: 0;
-            background-image: url('assets/img/bg/texture.webp');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.06;
+            background: linear-gradient(170deg, rgba(0, 64, 96, 0.78) 0%, rgba(0, 80, 112, 0.72) 100%);
             pointer-events: none;
-            mix-blend-mode: luminosity;
+            z-index: 1;
         }
 
-        /* Subtle warm radial glow — bottom only */
+        /* Subtle warm radial glow — bottom only, layers above overlay */
         .hero::after {
             content: '';
             position: absolute;
             inset: 0;
             background: radial-gradient(ellipse at 50% 100%, rgba(192, 80, 48, 0.08) 0%, transparent 60%);
             pointer-events: none;
+            z-index: 1;
         }
 
         /* Hide legacy rays */
@@ -1215,9 +1237,14 @@
            FOOTER
         ============================================ */
         .footer {
-            background: var(--brand-blue-800);
-            color: rgba(255, 255, 255, 0.7);
+            background: linear-gradient(180deg, var(--brand-blue-800) 0%, #003550 100%);
+            color: rgba(255, 255, 255, 0.85);
             padding: var(--space-2xl) 0 var(--space-lg);
+        }
+
+        /* Override global p { color: var(--muted) } so footer text stays light */
+        .footer p {
+            color: rgba(255, 255, 255, 0.85);
         }
 
         .footer-content {
@@ -1243,6 +1270,7 @@
         .footer-logo img {
             width: 100%;
             height: auto;
+            filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.25));
         }
 
         @media (max-width: 768px) {
@@ -1269,7 +1297,7 @@
         }
 
         .footer-links a {
-            color: rgba(255, 255, 255, 0.65);
+            color: rgba(255, 255, 255, 0.82);
             text-decoration: none;
             font-size: 0.92rem;
             transition: color 0.2s ease;
@@ -1292,10 +1320,11 @@
         }
 
         .footer-bottom {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
             padding-top: var(--space-lg);
             text-align: center;
             font-size: 0.87rem;
+            color: rgba(255, 255, 255, 0.72);
         }
 
         /* ============================================
@@ -1986,7 +2015,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-about">
-                    <picture class="footer-logo"><source srcset="assets/img/brand/logo-transparent.webp" type="image/webp"><img src="assets/img/brand/logo-transparent.png" alt="מרכז נשמה" width="120" height="120" onerror="this.style.display='none'"></picture>
+                    <picture class="footer-logo"><source srcset="assets/img/brand/logo-white.webp" type="image/webp"><img src="assets/img/brand/logo-white.png" alt="לוגו מרכז נשמה" width="120" height="120" onerror="this.style.display='none'"></picture>
                     <h4 style="margin-bottom: 12px;">מרכז נשמה</h4>
                     <p>הכוונה רוחנית בחכמת הקבלה</p>
                     <p>מעבדה רוחנית ליצירת "האדם החדש" – מסע מ"אני פרטי" אל "אני כללי" בשיטת בעל הסולם והרב"ש.</p>
